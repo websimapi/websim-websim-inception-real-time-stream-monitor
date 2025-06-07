@@ -18,7 +18,7 @@
         
         <div class="main-content">
             <div class="iframe-container">
-                <div class="iframe-controls">
+                <div class="iframe-header">
                     <button id="fullscreenBtn" class="btn btn-secondary">⛶ Fullscreen</button>
                 </div>
                 <iframe 
@@ -120,10 +120,7 @@
     </div>
     
     <div class="fullscreen-overlay" id="fullscreenOverlay">
-        <div class="fullscreen-controls">
-            <button id="exitFullscreenBtn" class="exit-btn">✕</button>
-            <span class="fullscreen-hint">Press ESC or click ✕ to exit fullscreen</span>
-        </div>
+        <button id="exitFullscreenBtn" class="exit-btn">✕</button>
         <iframe 
             id="fullscreenFrame" 
             src="about:blank" 
