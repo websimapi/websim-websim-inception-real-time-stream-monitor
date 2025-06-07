@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSim Inception - Real-time Stream Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WebSim Inception Monitor</h1>
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Initializing...</span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="iframe-container">
+                <iframe 
+                    id="websimFrame" 
+                    src="https://websim.ai" 
+                    title="WebSim Instance"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+                ></iframe>
+                <div class="iframe-overlay" id="iframeOverlay">
+                    <div class="loading-spinner"></div>
+                    <p>Loading WebSim...</p>
+                </div>
+            </div>
+            
+            <div class="monitor-panel">
+                <div class="panel-header">
+                    <h2>Real-time Stream Monitor</h2>
+                    <div class="controls">
+                        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                        <button id="pauseBtn" class="btn btn-primary">Pause</button>
+                        <button id="captureBtn" class="btn btn-accent">Capture Events</button>
+                    </div>
+                </div>
+                
+                <div class="monitor-content">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="network">Network</button>
+                        <button class="tab" data-tab="messages">Messages</button>
+                        <button class="tab" data-tab="events">Events</button>
+                        <button class="tab" data-tab="console">Console</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="networkTab">
+                        <div class="stream-container">
+                            <div class="stream-header">
+                                <span>HTTP Requests & Responses</span>
+                                <div class="filter-controls">
+                                    <input type="text" id="networkFilter" placeholder="Filter requests...">
+                                    <select id="requestType">
+                                        <option value="all">All Types</option>
+                                        <option value="fetch">Fetch/XHR</option>
+                                        <option value="websocket">WebSocket</option>
+                                        <option value="sse">Server-Sent Events</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="stream-log" id="networkLog"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="messagesTab">
+                        <div class="stream-container">
+                            <div class="stream-header">
+                                <span>PostMessage Communication</span>
+                            </div>
+                            <div class="stream-log" id="messageLog"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="eventsTab">
+                        <div class="stream-container">
+                            <div class="stream-header">
+                                <span>DOM & Frame Events</span>
+                            </div>
+                            <div class="stream-log" id="eventLog"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="consoleTab">
+                        <div class="stream-container">
+                            <div class="stream-header">
+                                <span>Console Output</span>
+                            </div>
+                            <div class="stream-log" id="consoleLog"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Requests:</span>
+                <span class="stat-value" id="requestCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Messages:</span>
+                <span class="stat-value" id="messageCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Events:</span>
+                <span class="stat-value" id="eventCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Data Transferred:</span>
+                <span class="stat-value" id="dataTransferred">0 KB</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="monitor.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
