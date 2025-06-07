@@ -1,6 +1,8 @@
 class WebSimMonitor {
     constructor() {
         this.iframe = document.getElementById('websimFrame');
+        this.fullscreenOverlay = document.getElementById('fullscreenOverlay');
+        this.fullscreenFrame = document.getElementById('fullscreenFrame');
         this.statusDot = document.getElementById('statusDot');
         this.statusText = document.getElementById('statusText');
         this.overlay = document.getElementById('iframeOverlay');
@@ -54,6 +56,17 @@ class WebSimMonitor {
         this.iframe.addEventListener('error', () => {
             this.updateStatus('Failed to load WebSim', 'error');
             this.logEvent('Frame error', 'Failed to load WebSim iframe', 'error');
+        });
+        
+        // Fullscreen controls
+        document.getElementById('fullscreenBtn').addEventListener('click', () => this.enterFullscreen());
+        document.getElementById('exitFullscreenBtn').addEventListener('click', () => this.exitFullscreen());
+        
+        // ESC key to exit fullscreen
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.fullscreenOverlay.classList.contains('active')) {
+                this.exitFullscreen();
+            }
         });
     }
     
@@ -462,10 +475,27 @@ class WebSimMonitor {
     scrollToBottom(element) {
         element.scrollTop = element.scrollHeight;
     }
+    
+    enterFullscreen() {
+        this.fullscreenFrame.src = this.iframe.src;
+        this.fullscreenOverlay.classList.add('active');
+        this.logEvent('Fullscreen', 'Entered fullscreen mode');
+        
+        // Update status
+        this.updateStatus('Fullscreen mode active', 'connected');
+    }
+    
+    exitFullscreen() {
+        this.fullscreenOverlay.classList.remove('active');
+        this.fullscreenFrame.src = 'about:blank';
+        this.logEvent('Fullscreen', 'Exited fullscreen mode');
+        
+        // Update status
+        this.updateStatus('Monitoring active', 'connected');
+    }
 }
 
 // Initialize the monitor when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     new WebSimMonitor();
 });
-

@@ -18,6 +18,9 @@
         
         <div class="main-content">
             <div class="iframe-container">
+                <div class="iframe-controls">
+                    <button id="fullscreenBtn" class="btn btn-secondary">⛶ Fullscreen</button>
+                </div>
                 <iframe 
                     id="websimFrame" 
                     src="https://websim.ai" 
@@ -116,8 +119,20 @@
         </div>
     </div>
     
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <div class="fullscreen-controls">
+            <button id="exitFullscreenBtn" class="exit-btn">✕</button>
+            <span class="fullscreen-hint">Press ESC or click ✕ to exit fullscreen</span>
+        </div>
+        <iframe 
+            id="fullscreenFrame" 
+            src="about:blank" 
+            title="WebSim Fullscreen"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+        ></iframe>
+    </div>
+    
     <script src="monitor.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
-
