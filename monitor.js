@@ -487,7 +487,6 @@ class WebSimMonitor {
     
     exitFullscreen() {
         this.fullscreenOverlay.classList.remove('active');
-        this.fullscreenFrame.src = 'about:blank';
         this.logEvent('Fullscreen', 'Exited fullscreen mode');
         
         // Update status
